@@ -1,0 +1,875 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { entities } from '../../data/entities';
+import { PRICE } from '../../data/pricing';
+
+const stepLabels = ['Entity type', 'Entity details', 'Responsible party', 'Contact', 'Review'];
+
+const US_STATES = [
+  'AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA',
+  'ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR',
+  'PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY',
+];
+---
+
+<Base
+  title="Start your EIN application"
+  description="Begin your EIN application. The full price is shown before any personal information is collected."
+  noindex={true}
+>
+  <div class="apply-shell">
+    <div class="container">
+      <!-- ============ Progress ============ -->
+      <nav class="progress" aria-label="Application progress">
+        <ol>
+          {stepLabels.map((label, i) => (
+            <li data-step-indicator={i + 1}>
+              <span class="progress__dot">{i + 1}</span>
+              <span class="progress__label">{label}</span>
+            </li>
+          ))}
+        </ol>
+        <div class="progress__bar" role="presentation"><span data-progress-fill></span></div>
+      </nav>
+
+      <form class="apply" id="ein-form" novalidate>
+        <!-- ============ Step 1 — entity ============ -->
+        <section class="step" data-step="1" aria-labelledby="s1-h">
+          <h1 id="s1-h">What are you getting an EIN for?</h1>
+          <p class="lede">
+            The IRS treats each of these differently. Pick the one that matches the entity as
+            it is legally registered.
+          </p>
+
+          <fieldset class="entity-picker">
+            <legend class="sr-only">Entity type</legend>
+            {entities.map((e) => (
+              <label class="entity-option">
+                <input type="radio" name="entityType" value={e.slug} required />
+                <span class="entity-option__body">
+                  <span class="entity-option__icon"><Icon name={e.icon} size={20} /></span>
+                  <span>
+                    <strong>{e.shortName}</strong>
+                    <span class="entity-option__blurb">{e.blurb}</span>
+                  </span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <p class="field-error" data-error-for="entityType" hidden>Choose an entity type to continue.</p>
+
+          <div class="notice notice--info price-notice">
+            <p>
+              <strong>{PRICE.display} flat, for any entity type.</strong> That is the entire
+              cost &mdash; there is nothing added at checkout.
+            </p>
+          </div>
+        </section>
+
+        <!-- ============ Step 2 — entity details ============ -->
+        <section class="step" data-step="2" aria-labelledby="s2-h" hidden>
+          <h1 id="s2-h">Tell us about the entity</h1>
+          <p class="lede">Use the legal name exactly as it appears on your state registration.</p>
+
+          <div class="field">
+            <label for="legalName">Legal name of the entity <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="legalName" name="legalName" required autocomplete="organization" />
+            <p class="field-hint">Exactly as registered — punctuation and suffixes included.</p>
+            <p class="field-error" data-error-for="legalName" hidden>Enter the legal name.</p>
+          </div>
+
+          <div class="field">
+            <label for="tradeName">Trade name or DBA <span class="opt">optional</span></label>
+            <input type="text" id="tradeName" name="tradeName" />
+            <p class="field-hint">Only if you operate under a different name.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="formationState">State of formation <span class="req" aria-hidden="true">*</span></label>
+              <select id="formationState" name="formationState" required>
+                <option value="">Select a state</option>
+                {US_STATES.map((s) => <option value={s}>{s}</option>)}
+              </select>
+              <p class="field-error" data-error-for="formationState" hidden>Select a state.</p>
+            </div>
+
+            <div class="field">
+              <label for="formationDate">Date formed or started <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="formationDate" name="formationDate" required />
+              <p class="field-error" data-error-for="formationDate" hidden>Enter the formation date.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reason">Why are you applying? <span class="req" aria-hidden="true">*</span></label>
+            <select id="reason" name="reason" required>
+              <option value="">Select a reason</option>
+              <option>Started a new business</option>
+              <option>Hired employees</option>
+              <option>Banking purposes</option>
+              <option>Changed type of organization</option>
+              <option>Purchased a going business</option>
+              <option>Created a trust</option>
+              <option>Created a pension plan</option>
+              <option>Compliance with IRS withholding regulations</option>
+              <option>Other</option>
+            </select>
+            <p class="field-error" data-error-for="reason" hidden>Select a reason.</p>
+          </div>
+
+          <div class="field">
+            <label for="activity">Principal business activity <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="activity" name="activity" required placeholder="e.g. Freelance graphic design" />
+            <p class="field-hint">A short plain description of what the entity actually does.</p>
+            <p class="field-error" data-error-for="activity" hidden>Describe the business activity.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="employees">Employees expected in the next 12 months</label>
+              <input type="number" id="employees" name="employees" min="0" value="0" />
+            </div>
+            <div class="field">
+              <label for="fiscalMonth">Closing month of accounting year</label>
+              <select id="fiscalMonth" name="fiscalMonth">
+                <option value="December" selected>December (most common)</option>
+                <option>January</option><option>February</option><option>March</option>
+                <option>April</option><option>May</option><option>June</option>
+                <option>July</option><option>August</option><option>September</option>
+                <option>October</option><option>November</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Step 3 — responsible party ============ -->
+        <section class="step" data-step="3" aria-labelledby="s3-h" hidden>
+          <h1 id="s3-h">The responsible party</h1>
+          <p class="lede">
+            The IRS requires one individual who ultimately controls the entity. This must be a
+            person, not another company.
+          </p>
+
+          <div class="notice notice--warn">
+            <p>
+              <strong>Why we need a Social Security number.</strong> Form SS-4 requires the
+              responsible party&rsquo;s SSN or ITIN. We use it only to complete the form,
+              and we do not sell or share it. You already know the price &mdash; nothing
+              changes after this step.
+            </p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="rpFirstName">First name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="rpFirstName" name="rpFirstName" required autocomplete="given-name" />
+              <p class="field-error" data-error-for="rpFirstName" hidden>Enter a first name.</p>
+            </div>
+            <div class="field">
+              <label for="rpLastName">Last name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="rpLastName" name="rpLastName" required autocomplete="family-name" />
+              <p class="field-error" data-error-for="rpLastName" hidden>Enter a last name.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rpTitle">Title or role <span class="opt">optional</span></label>
+            <input type="text" id="rpTitle" name="rpTitle" placeholder="e.g. Owner, Managing Member, Trustee" />
+          </div>
+
+          <div class="field field--sensitive">
+            <label for="rpSsn">
+              SSN or ITIN <span class="req" aria-hidden="true">*</span>
+              <span class="lock-badge"><Icon name="lock" size={13} /> Not stored in your browser</span>
+            </label>
+            <input
+              type="text"
+              id="rpSsn"
+              name="rpSsn"
+              required
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="11"
+              placeholder="000-00-0000"
+              data-sensitive="true"
+            />
+            <p class="field-hint">Nine digits. Formatting is added automatically.</p>
+            <p class="field-error" data-error-for="rpSsn" hidden>Enter a valid 9-digit SSN or ITIN.</p>
+          </div>
+        </section>
+
+        <!-- ============ Step 4 — contact ============ -->
+        <section class="step" data-step="4" aria-labelledby="s4-h" hidden>
+          <h1 id="s4-h">Where should we send the EIN?</h1>
+          <p class="lede">This is also the mailing address the IRS will have on file.</p>
+
+          <div class="field">
+            <label for="street">Street address <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="street" name="street" required autocomplete="street-address" />
+            <p class="field-error" data-error-for="street" hidden>Enter a street address.</p>
+          </div>
+
+          <div class="field-row field-row--3">
+            <div class="field">
+              <label for="city">City <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="city" name="city" required autocomplete="address-level2" />
+              <p class="field-error" data-error-for="city" hidden>Enter a city.</p>
+            </div>
+            <div class="field">
+              <label for="state">State <span class="req" aria-hidden="true">*</span></label>
+              <select id="state" name="state" required autocomplete="address-level1">
+                <option value="">—</option>
+                {US_STATES.map((s) => <option value={s}>{s}</option>)}
+              </select>
+              <p class="field-error" data-error-for="state" hidden>Select a state.</p>
+            </div>
+            <div class="field">
+              <label for="zip">ZIP <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="zip" name="zip" required inputmode="numeric" maxlength="10" autocomplete="postal-code" />
+              <p class="field-error" data-error-for="zip" hidden>Enter a valid ZIP code.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" required autocomplete="email" />
+              <p class="field-hint">Where your EIN and confirmation letter will be sent.</p>
+              <p class="field-error" data-error-for="email" hidden>Enter a valid email address.</p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="(555) 555-5555" />
+              <p class="field-error" data-error-for="phone" hidden>Enter a valid phone number.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Step 5 — review ============ -->
+        <section class="step" data-step="5" aria-labelledby="s5-h" hidden>
+          <h1 id="s5-h">Check your answers</h1>
+          <p class="lede">
+            A mistake here is the most common reason the IRS rejects an application. Read it
+            once more before you pay.
+          </p>
+
+          <div class="review" data-review aria-live="polite"></div>
+
+          <div class="order-summary">
+            <div class="order-summary__row">
+              <span>EIN application &mdash; preparation, review, and filing</span>
+              <strong>{PRICE.display}</strong>
+            </div>
+            <div class="order-summary__row order-summary__row--total">
+              <span>Total due today</span>
+              <strong>{PRICE.display}</strong>
+            </div>
+            <p class="small muted">
+              One charge. No subscription, no add-ons, nothing recurring.
+            </p>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" name="consent" required />
+            <span>
+              I understand that this is a private preparation service and not a government agency.
+              I authorise this service to prepare and submit Form SS-4 on my behalf as
+              Third Party Designee.
+            </span>
+          </label>
+          <p class="field-error" data-error-for="consent" hidden>Please confirm to continue.</p>
+
+          <div class="notice notice--info" style="margin-top: 1.5rem;">
+            <p>
+              <strong>Front-end preview.</strong> Payment and submission are not wired up yet.
+              Continuing will show the confirmation screen without charging anything or
+              transmitting your details.
+            </p>
+          </div>
+        </section>
+
+        <!-- ============ Navigation ============ -->
+        <div class="apply__nav">
+          <button type="button" class="btn btn--ghost" data-back hidden>Back</button>
+          <div class="apply__nav-right">
+            <span class="apply__saved" data-saved-note hidden>
+              <Icon name="check" size={14} /> Progress saved
+            </span>
+            <button type="button" class="btn btn--primary btn--lg" data-next>Continue</button>
+            <button type="submit" class="btn btn--primary btn--lg" data-submit hidden>
+              Continue to payment &mdash; {PRICE.display}
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- ============ Success ============ -->
+      <section class="done" data-done hidden aria-labelledby="done-h">
+        <span class="done__icon"><Icon name="check" size={30} /></span>
+        <h1 id="done-h">That is everything we need</h1>
+        <p class="lede">
+          In the finished product this is where payment would be collected and your
+          application queued for review.
+        </p>
+        <p>
+          Your reference number would appear here, along with a link to
+          <a href="/track">track the application</a>.
+        </p>
+        <a href="/" class="btn btn--ghost">Back to the homepage</a>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .apply-shell {
+    background: var(--surface);
+    padding-block: clamp(1.75rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+    min-height: 70vh;
+  }
+  .apply-shell .container { max-width: 780px; }
+
+  /* ---- Progress ---- */
+  .progress { margin-bottom: 2rem; }
+  .progress ol {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    margin: 0 0 .9rem;
+    padding: 0;
+    gap: .5rem;
+  }
+  .progress li {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .82rem;
+    color: var(--ink-400);
+  }
+  .progress__dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--white);
+    border: 2px solid var(--gray);
+    font-size: .78rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .progress li[data-active] { color: var(--navy); font-weight: 600; }
+  .progress li[data-active] .progress__dot { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .progress li[data-complete] .progress__dot { background: var(--ok); border-color: var(--ok); color: var(--white); }
+  .progress__bar { height: 4px; background: var(--gray-200); border-radius: 999px; overflow: hidden; }
+  .progress__bar span {
+    display: block;
+    height: 100%;
+    width: 20%;
+    background: var(--navy);
+    border-radius: 999px;
+    transition: width .3s ease;
+  }
+  @media (max-width: 700px) {
+    .progress__label { display: none; }
+    .progress ol { justify-content: space-around; }
+  }
+
+  /* ---- Form shell ---- */
+  .apply {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    box-shadow: var(--shadow-sm);
+  }
+  .step h1 { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.85rem); }
+  .step .lede { font-size: 1.02rem; margin-bottom: 1.75rem; }
+
+  /* ---- Entity picker ---- */
+  .entity-picker { border: 0; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .entity-option { cursor: pointer; }
+  .entity-option input { position: absolute; opacity: 0; pointer-events: none; }
+  .entity-option__body {
+    display: flex;
+    gap: .85rem;
+    align-items: flex-start;
+    padding: .95rem 1.1rem;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius);
+    transition: border-color .12s ease, background-color .12s ease;
+  }
+  .entity-option:hover .entity-option__body { border-color: var(--navy-300); background: var(--navy-050); }
+  .entity-option input:checked + .entity-option__body {
+    border-color: var(--navy);
+    background: var(--navy-050);
+  }
+  .entity-option input:focus-visible + .entity-option__body {
+    outline: 3px solid var(--gold-600);
+    outline-offset: 2px;
+  }
+  .entity-option__icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+  }
+  .entity-option strong { display: block; font-family: var(--font-head); color: var(--navy); }
+  .entity-option__blurb { display: block; font-size: .88rem; color: var(--ink-600); line-height: 1.5; }
+
+  .price-notice { margin-top: 1.75rem; }
+
+  /* ---- Fields ---- */
+  .field { margin-bottom: 1.25rem; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field-row--3 { grid-template-columns: 2fr 1fr 1fr; }
+  @media (max-width: 620px) {
+    .field-row, .field-row--3 { grid-template-columns: 1fr; }
+  }
+
+  .field label {
+    display: block;
+    font-weight: 500;
+    font-size: .93rem;
+    color: var(--navy);
+    margin-bottom: .35rem;
+  }
+  .req { color: var(--err); }
+  .opt { font-weight: 400; color: var(--ink-400); font-size: .85rem; }
+
+  .field input,
+  .field select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: .7rem .85rem;
+    border: 1.5px solid var(--gray);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    transition: border-color .12s ease, box-shadow .12s ease;
+  }
+  .field input:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(0, 8, 84, .12);
+  }
+  .field input[aria-invalid='true'],
+  .field select[aria-invalid='true'] { border-color: var(--err); }
+
+  .field-hint { font-size: .84rem; color: var(--ink-400); margin: .35rem 0 0; }
+  .field-error { font-size: .85rem; color: var(--err); margin: .35rem 0 0; font-weight: 500; }
+
+  .field--sensitive {
+    background: var(--warn-bg);
+    border: 1px solid #f0dda8;
+    border-radius: var(--radius);
+    padding: 1.1rem;
+  }
+  .lock-badge {
+    float: right;
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .76rem;
+    font-weight: 500;
+    color: var(--warn);
+  }
+
+  /* ---- Review ---- */
+  .review { display: grid; gap: 1.25rem; margin-bottom: 1.75rem; }
+  .review__group {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .review__group h2 {
+    font-size: .8rem;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    background: var(--surface);
+    color: var(--ink-600);
+    margin: 0;
+    padding: .6rem .95rem;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .review__edit {
+    font-size: .8rem;
+    text-transform: none;
+    letter-spacing: 0;
+    background: none;
+    border: 0;
+    color: var(--navy);
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: inherit;
+  }
+  .review__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .55rem .95rem;
+    font-size: .92rem;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .review__row:last-child { border-bottom: 0; }
+  .review__row dt { color: var(--ink-400); margin: 0; }
+  .review__row dd { margin: 0; font-weight: 500; text-align: right; color: var(--ink); }
+
+  /* ---- Order summary ---- */
+  .order-summary {
+    background: var(--navy-050);
+    border: 1px solid var(--navy-300);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .order-summary__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .4rem 0;
+    font-size: .95rem;
+  }
+  .order-summary__row--total {
+    border-top: 1px solid var(--navy-300);
+    margin-top: .4rem;
+    padding-top: .7rem;
+    font-size: 1.1rem;
+  }
+  .order-summary__row--total strong { color: var(--navy); font-family: var(--font-head); }
+  .order-summary p { margin: .6rem 0 0; }
+
+  /* ---- Consent ---- */
+  .consent {
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+    font-size: .9rem;
+    line-height: 1.6;
+    color: var(--ink-600);
+    cursor: pointer;
+  }
+  .consent input { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; accent-color: var(--navy); }
+
+  /* ---- Nav ---- */
+  .apply__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray-200);
+  }
+  .apply__nav-right { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
+  .apply__saved {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .82rem;
+    color: var(--ok);
+  }
+
+  /* ---- Done ---- */
+  .done {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+  }
+  .done__icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--ok-bg);
+    color: var(--ok);
+    display: grid;
+    place-items: center;
+    margin: 0 auto 1.25rem;
+  }
+  .done .btn { margin-top: 1rem; }
+</style>
+
+<script>
+  // ---------------------------------------------------------------------------
+  // Multi-step application controller.
+  //
+  // Front-end only for now: no network calls, no backend. When the API lands,
+  // replace the handler in `onSubmit` with a POST to the create-order endpoint.
+  //
+  // Sensitive fields (marked data-sensitive) are deliberately excluded from the
+  // localStorage draft — an SSN should not sit in browser storage.
+  // ---------------------------------------------------------------------------
+
+  const form = document.getElementById('ein-form') as HTMLFormElement | null;
+  if (form) {
+    const STORAGE_KEY = 'ein-draft-v1';
+    const TOTAL = 5;
+
+    const steps = Array.from(form.querySelectorAll<HTMLElement>('[data-step]'));
+    const indicators = Array.from(document.querySelectorAll<HTMLElement>('[data-step-indicator]'));
+    const fill = document.querySelector<HTMLElement>('[data-progress-fill]');
+    const backBtn = form.querySelector<HTMLButtonElement>('[data-back]');
+    const nextBtn = form.querySelector<HTMLButtonElement>('[data-next]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const savedNote = form.querySelector<HTMLElement>('[data-saved-note]');
+    const reviewEl = form.querySelector<HTMLElement>('[data-review]');
+    const doneEl = document.querySelector<HTMLElement>('[data-done]');
+
+    let current = 1;
+
+    // ---- Validation -------------------------------------------------------
+    const validators: Record<string, (v: string) => boolean> = {
+      rpSsn: (v) => /^\d{3}-?\d{2}-?\d{4}$/.test(v.trim()),
+      zip: (v) => /^\d{5}(-\d{4})?$/.test(v.trim()),
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+      phone: (v) => v.replace(/\D/g, '').length >= 10,
+    };
+
+    function setError(name: string, show: boolean) {
+      const msg = form!.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      if (msg) msg.hidden = !show;
+      const field = form!.querySelector<HTMLElement>(`[name="${name}"]`);
+      if (field && field.tagName !== 'FIELDSET') {
+        field.setAttribute('aria-invalid', String(show));
+      }
+    }
+
+    function validateStep(step: number): boolean {
+      const section = steps.find((s) => s.dataset.step === String(step));
+      if (!section) return true;
+
+      let ok = true;
+      let firstBad: HTMLElement | null = null;
+
+      // Radio groups
+      section.querySelectorAll<HTMLInputElement>('input[type="radio"][required]').forEach((radio) => {
+        const group = form!.querySelectorAll<HTMLInputElement>(`input[name="${radio.name}"]`);
+        const chosen = Array.from(group).some((r) => r.checked);
+        setError(radio.name, !chosen);
+        if (!chosen) { ok = false; firstBad ||= group[0]; }
+      });
+
+      // Checkboxes
+      section.querySelectorAll<HTMLInputElement>('input[type="checkbox"][required]').forEach((cb) => {
+        setError(cb.name, !cb.checked);
+        if (!cb.checked) { ok = false; firstBad ||= cb; }
+      });
+
+      // Text, select, date
+      section
+        .querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[required]:not([type=radio]):not([type=checkbox]), select[required]')
+        .forEach((el) => {
+          const value = el.value.trim();
+          const custom = validators[el.name];
+          const bad = !value || (custom ? !custom(value) : false);
+          setError(el.name, bad);
+          if (bad) { ok = false; firstBad ||= el; }
+        });
+
+      if (firstBad) {
+        firstBad.focus();
+        firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+      return ok;
+    }
+
+    // ---- Step rendering ---------------------------------------------------
+    function render() {
+      steps.forEach((s) => { s.hidden = s.dataset.step !== String(current); });
+
+      indicators.forEach((li, i) => {
+        const n = i + 1;
+        li.toggleAttribute('data-active', n === current);
+        li.toggleAttribute('data-complete', n < current);
+      });
+
+      if (fill) fill.style.width = `${(current / TOTAL) * 100}%`;
+      if (backBtn) backBtn.hidden = current === 1;
+      if (nextBtn) nextBtn.hidden = current === TOTAL;
+      if (submitBtn) submitBtn.hidden = current !== TOTAL;
+
+      if (current === TOTAL) buildReview();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function go(to: number) {
+      current = Math.min(Math.max(to, 1), TOTAL);
+      render();
+      save();
+    }
+
+    // ---- Draft persistence ------------------------------------------------
+    function save() {
+      const data: Record<string, string> = {};
+      new FormData(form!).forEach((value, key) => {
+        const el = form!.querySelector(`[name="${key}"]`);
+        if (el?.getAttribute('data-sensitive') === 'true') return; // never persist SSN
+        data[key] = String(value);
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ step: current, data }));
+        if (savedNote && current > 1) {
+          savedNote.hidden = false;
+          clearTimeout((savedNote as any)._t);
+          (savedNote as any)._t = setTimeout(() => { savedNote.hidden = true; }, 2200);
+        }
+      } catch { /* storage unavailable — proceed without a draft */ }
+    }
+
+    function restore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const { step, data } = JSON.parse(raw) as { step: number; data: Record<string, string> };
+        Object.entries(data ?? {}).forEach(([key, value]) => {
+          const el = form!.querySelector<HTMLInputElement>(`[name="${key}"]`);
+          if (!el) return;
+          if (el.type === 'radio') {
+            const match = form!.querySelector<HTMLInputElement>(`[name="${key}"][value="${value}"]`);
+            if (match) match.checked = true;
+          } else if (el.type === 'checkbox') {
+            el.checked = value === 'on';
+          } else {
+            el.value = value;
+          }
+        });
+        if (typeof step === 'number') current = Math.min(step, TOTAL);
+      } catch { /* corrupt draft — start fresh */ }
+    }
+
+    // ---- Review -----------------------------------------------------------
+    const LABELS: Record<string, string> = {
+      entityType: 'Entity type', legalName: 'Legal name', tradeName: 'Trade name',
+      formationState: 'State', formationDate: 'Date formed', reason: 'Reason',
+      activity: 'Activity', employees: 'Employees', fiscalMonth: 'Accounting year ends',
+      rpFirstName: 'First name', rpLastName: 'Last name', rpTitle: 'Title',
+      rpSsn: 'SSN / ITIN', street: 'Street', city: 'City', state: 'State',
+      zip: 'ZIP', email: 'Email', phone: 'Phone',
+    };
+
+    const GROUPS: Array<{ title: string; step: number; keys: string[] }> = [
+      { title: 'Entity', step: 1, keys: ['entityType'] },
+      { title: 'Entity details', step: 2, keys: ['legalName', 'tradeName', 'formationState', 'formationDate', 'reason', 'activity', 'employees', 'fiscalMonth'] },
+      { title: 'Responsible party', step: 3, keys: ['rpFirstName', 'rpLastName', 'rpTitle', 'rpSsn'] },
+      { title: 'Contact', step: 4, keys: ['street', 'city', 'state', 'zip', 'email', 'phone'] },
+    ];
+
+    function maskSsn(v: string) {
+      const digits = v.replace(/\D/g, '');
+      return digits.length === 9 ? `•••-••-${digits.slice(5)}` : v;
+    }
+
+    function buildReview() {
+      if (!reviewEl) return;
+      const fd = new FormData(form!);
+      reviewEl.innerHTML = '';
+
+      GROUPS.forEach((group) => {
+        const rows = group.keys
+          .map((key) => [key, String(fd.get(key) ?? '').trim()] as const)
+          .filter(([, value]) => value !== '');
+        if (!rows.length) return;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'review__group';
+
+        const head = document.createElement('h2');
+        head.textContent = group.title;
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.className = 'review__edit';
+        edit.textContent = 'Edit';
+        edit.addEventListener('click', () => go(group.step));
+        head.appendChild(edit);
+        wrap.appendChild(head);
+
+        const dl = document.createElement('dl');
+        dl.style.margin = '0';
+        rows.forEach(([key, value]) => {
+          const row = document.createElement('div');
+          row.className = 'review__row';
+          const dt = document.createElement('dt');
+          dt.textContent = LABELS[key] ?? key;
+          const dd = document.createElement('dd');
+          dd.textContent = key === 'rpSsn' ? maskSsn(value) : value;
+          row.append(dt, dd);
+          dl.appendChild(row);
+        });
+        wrap.appendChild(dl);
+        reviewEl.appendChild(wrap);
+      });
+    }
+
+    // ---- Input formatting -------------------------------------------------
+    const ssn = form.querySelector<HTMLInputElement>('#rpSsn');
+    ssn?.addEventListener('input', () => {
+      const d = ssn.value.replace(/\D/g, '').slice(0, 9);
+      ssn.value = d.length > 5 ? `${d.slice(0, 3)}-${d.slice(3, 5)}-${d.slice(5)}`
+                : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}`
+                : d;
+    });
+
+    const phone = form.querySelector<HTMLInputElement>('#phone');
+    phone?.addEventListener('input', () => {
+      const d = phone.value.replace(/\D/g, '').slice(0, 10);
+      phone.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`
+                  : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}`
+                  : d;
+    });
+
+    // ---- Wiring -----------------------------------------------------------
+    nextBtn?.addEventListener('click', () => { if (validateStep(current)) go(current + 1); });
+    backBtn?.addEventListener('click', () => go(current - 1));
+
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLElement;
+      const name = t.getAttribute('name');
+      if (name) setError(name, false);
+      save();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validateStep(TOTAL)) return;
+
+      // TODO: POST to the order endpoint, then redirect to the payment provider.
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* noop */ }
+      form.hidden = true;
+      document.querySelector('.progress')?.setAttribute('hidden', '');
+      if (doneEl) {
+        doneEl.hidden = false;
+        doneEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    });
+
+    // ---- Boot -------------------------------------------------------------
+    restore();
+
+    // Deep link: /apply?entity=trust preselects and skips step 1.
+    const preset = new URLSearchParams(window.location.search).get('entity');
+    if (preset) {
+      const match = form.querySelector<HTMLInputElement>(`input[name="entityType"][value="${preset}"]`);
+      if (match) {
+        match.checked = true;
+        if (current < 2) current = 2;
+      }
+    }
+
+    render();
+  }
+</script>

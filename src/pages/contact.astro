@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base
+  title="Contact us"
+  description="Questions about your EIN application? Email us and a person will reply."
+>
+  <section class="section">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1>Talk to a person</h1>
+        <p class="lede">
+          If you are unsure which entity type applies, or something has gone sideways with a
+          filing, write to us. We answer email ourselves.
+        </p>
+
+        <ul class="contact__methods">
+          <li>
+            <span class="card__icon"><Icon name="mail" /></span>
+            <div>
+              <h2>Email</h2>
+              <p><a href="mailto:support@example.com">support@example.com</a></p>
+              <p class="small muted">Replies within one business day.</p>
+            </div>
+          </li>
+          <li>
+            <span class="card__icon"><Icon name="clock" /></span>
+            <div>
+              <h2>Hours</h2>
+              <p>Monday to Friday, 9am&ndash;6pm Central</p>
+              <p class="small muted">The IRS system is closed at night and on federal holidays.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="notice notice--info">
+          <p>
+            <strong>Already applied?</strong> Use your reference number on the
+            <a href="/track">tracking page</a> for the fastest answer.
+          </p>
+        </div>
+      </div>
+
+      <form class="contact__form" id="contact-form" novalidate>
+        <h2>Send a message</h2>
+
+        <div class="field">
+          <label for="cName">Your name</label>
+          <input type="text" id="cName" name="name" required autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="cEmail">Email address</label>
+          <input type="email" id="cEmail" name="email" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="cSubject">Subject</label>
+          <select id="cSubject" name="subject">
+            <option>Question before applying</option>
+            <option>Question about an existing application</option>
+            <option>Refund request</option>
+            <option>Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" name="message" rows="6" required></textarea>
+        </div>
+
+        <p class="small muted">
+          Please do not include a Social Security number in this form.
+        </p>
+
+        <button type="submit" class="btn btn--primary btn--block">Send message</button>
+
+        <p class="form-status" data-status hidden role="status"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 460px;
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .contact > div { max-width: 56ch; }
+
+  .contact__methods { list-style: none; margin: 2rem 0; padding: 0; display: grid; gap: 1.5rem; }
+  .contact__methods li { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact__methods h2 { font-size: 1rem; margin-bottom: .2rem; }
+  .contact__methods p { margin: 0; }
+
+  .contact__form {
+    background: var(--surface);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+  }
+  .contact__form h2 { font-size: 1.2rem; margin-bottom: 1.25rem; }
+
+  .field { margin-bottom: 1.1rem; }
+  .field label {
+    display: block;
+    font-weight: 500;
+    font-size: .92rem;
+    color: var(--navy);
+    margin-bottom: .35rem;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: .7rem .85rem;
+    border: 1.5px solid var(--gray);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    resize: vertical;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(0, 8, 84, .12);
+  }
+  .contact__form .btn { margin-top: .75rem; }
+
+  .form-status {
+    margin: 1rem 0 0;
+    padding: .8rem 1rem;
+    border-radius: 8px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-size: .92rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .contact { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+</style>
+
+<script>
+  // Front-end only: no mail transport wired up yet.
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = form?.querySelector<HTMLElement>('[data-status]');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (status) {
+      status.hidden = false;
+      status.textContent = 'Message form is not connected to a mail service yet — this is a front-end preview.';
+    }
+  });
+</script>

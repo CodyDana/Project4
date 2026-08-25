@@ -1,0 +1,203 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { entities } from '../../data/entities';
+import { PRICE } from '../../data/pricing';
+
+export function getStaticPaths() {
+  return entities.map((entity) => ({
+    params: { slug: entity.slug },
+    props: { entity },
+  }));
+}
+
+const { entity } = Astro.props;
+const others = entities.filter((e) => e.slug !== entity.slug).slice(0, 4);
+---
+
+<Base title={entity.metaTitle} description={entity.metaDescription}>
+  <section class="entity-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#entities">Entity types</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{entity.shortName}</span>
+      </nav>
+
+      <div class="entity-hero__inner">
+        <div>
+          <span class="card__icon"><Icon name={entity.icon} /></span>
+          <h1>EIN for {entity.article} {entity.name}</h1>
+          <p class="lede">{entity.blurb}</p>
+          <div class="entity-hero__actions">
+            <a href={`/apply?entity=${entity.slug}`} class="btn btn--primary btn--lg">
+              Apply for this entity
+            </a>
+            <span class="entity-hero__price">{PRICE.display} flat &middot; no add-ons</span>
+          </div>
+        </div>
+
+        <aside class="entity-hero__aside">
+          <h2>Is this you?</h2>
+          <p>{entity.who}</p>
+          <p class="small muted">
+            Not sure? <a href="/contact">Ask us</a> before you pay &mdash; picking the wrong
+            entity type is the most common cause of a rejected application.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container entity-body">
+      <div>
+        <h2>What you will need</h2>
+        <ul class="checklist">
+          {entity.needs.map((n) => (
+            <li><Icon name="check" size={17} /> {n}</li>
+          ))}
+        </ul>
+
+        {entity.notes && (
+          <div class="notice notice--info" style="margin-top: 1.75rem;">
+            <p><strong>Worth knowing.</strong> {entity.notes}</p>
+          </div>
+        )}
+
+        <h2 style="margin-top: 2.5rem;">How the filing works</h2>
+        <p>
+          We prepare Form SS-4 from your answers and submit it to the IRS as your
+          Third Party Designee, which is the box on the form that authorises someone to
+          receive the EIN on your behalf. That authorisation ends once the EIN is issued.
+        </p>
+        <p>
+          Before anything is submitted, a person reads through your answers looking for the
+          things that get applications kicked back &mdash; a legal name that does not match
+          state records, a formation date in the wrong format, an entity type that does not
+          fit the facts.
+        </p>
+      </div>
+
+      <aside class="entity-side">
+        <div class="entity-side__card">
+          <h2>{PRICE.display} flat</h2>
+          <ul class="checklist checklist--tight">
+            {PRICE.includes.slice(0, 4).map((i) => (
+              <li><Icon name="check" size={15} /> {i}</li>
+            ))}
+          </ul>
+          <a href={`/apply?entity=${entity.slug}`} class="btn btn--primary btn--block">
+            Start my application
+          </a>
+          <p class="small muted center" style="margin: .8rem 0 0;">
+            Price shown before any personal details are collected.
+          </p>
+        </div>
+
+        <div class="entity-side__card">
+          <h2>Other entity types</h2>
+          <ul class="plain-list">
+            {others.map((o) => (
+              <li><a href={`/entity/${o.slug}`}>{o.shortName}</a></li>
+            ))}
+            <li><a href="/#entities"><strong>See all nine</strong></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .entity-hero {
+    background: linear-gradient(170deg, var(--navy-050) 0%, var(--white) 70%);
+    padding-block: 1.25rem clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .crumbs {
+    display: flex;
+    gap: .5rem;
+    font-size: .85rem;
+    color: var(--ink-400);
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+  }
+  .crumbs a { color: var(--ink-600); text-decoration: none; }
+  .crumbs a:hover { color: var(--navy); text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--navy); font-weight: 500; }
+
+  .entity-hero__inner {
+    display: grid;
+    grid-template-columns: 1.4fr .85fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .entity-hero h1 { margin-bottom: .4rem; }
+
+  .entity-hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .entity-hero__price { font-size: .92rem; color: var(--ink-600); }
+
+  .entity-hero__aside {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-left: 4px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+  }
+  .entity-hero__aside h2 { font-size: 1.05rem; margin-bottom: .5rem; }
+  .entity-hero__aside p { font-size: .95rem; color: var(--ink-600); }
+  .entity-hero__aside p:last-child { margin-bottom: 0; }
+
+  /* ---- Body ---- */
+  .entity-body {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 3rem;
+    align-items: start;
+  }
+  .entity-body > div { max-width: 68ch; }
+
+  .checklist { list-style: none; margin: 0; padding: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist :global(svg) { color: var(--ok); flex-shrink: 0; margin-top: 5px; }
+  .checklist--tight li { padding: .4rem 0; border-bottom: 0; font-size: .9rem; }
+
+  .entity-side { position: sticky; top: 96px; display: grid; gap: 1.25rem; }
+  .entity-side__card {
+    background: var(--surface);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+  }
+  .entity-side__card h2 { font-size: 1.15rem; margin-bottom: .75rem; }
+  .entity-side__card .btn { margin-top: 1rem; }
+
+  .plain-list { list-style: none; margin: 0; padding: 0; }
+  .plain-list li { padding: .4rem 0; border-bottom: 1px solid var(--gray-200); font-size: .93rem; }
+  .plain-list li:last-child { border-bottom: 0; }
+  .plain-list a { text-decoration: none; }
+  .plain-list a:hover { text-decoration: underline; }
+
+  @media (max-width: 940px) {
+    .entity-hero__inner { grid-template-columns: 1fr; }
+    .entity-body { grid-template-columns: 1fr; gap: 2.25rem; }
+    .entity-side { position: static; }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { PRICE } from '../data/pricing';
+---
+
+<Base
+  title="Pricing — one flat fee, shown up front"
+  description={`${PRICE.display} flat for any entity type. No rush tiers, no add-ons, no subscription.`}
+>
+  <section class="section">
+    <div class="container">
+      <div class="center measure-center">
+        <p class="eyebrow">Pricing</p>
+        <h1>One price. Shown before you enter anything personal.</h1>
+        <p class="lede">
+          The same fee whatever entity you are filing for. No expedited tier that is really
+          just the normal tier, and nothing added at checkout.
+        </p>
+      </div>
+
+      <div class="price-card">
+        <div class="price-card__head">
+          <span class="price-card__amount">{PRICE.display}</span>
+          <span class="price-card__unit">one-time, per application</span>
+        </div>
+
+        <div class="price-card__cols">
+          <div>
+            <h2>What is included</h2>
+            <ul class="checklist">
+              {PRICE.includes.map((i) => (
+                <li><Icon name="check" size={17} /> {i}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>What is not</h2>
+            <ul class="checklist checklist--x">
+              {PRICE.excludes.map((i) => (
+                <li><span aria-hidden="true">&times;</span> {i}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <a href="/apply" class="btn btn--primary btn--lg btn--block">Start my application</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .price-card {
+    max-width: 820px;
+    margin: 3rem auto 2rem;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-top: 5px solid var(--gold);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    box-shadow: var(--shadow-md);
+  }
+  .price-card__head { text-align: center; margin-bottom: 2rem; }
+  .price-card__amount {
+    display: block;
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 2rem + 5vw, 4.25rem);
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .price-card__unit { color: var(--ink-400); font-size: .95rem; }
+
+  .price-card__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2rem;
+  }
+  .price-card__cols h2 {
+    font-size: .8rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+    margin-bottom: .75rem;
+  }
+
+  .checklist { list-style: none; margin: 0; padding: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .5rem 0;
+    font-size: .94rem;
+    line-height: 1.55;
+  }
+  .checklist :global(svg) { color: var(--ok); flex-shrink: 0; margin-top: 4px; }
+  .checklist--x li span { color: var(--ink-400); font-size: 1.2rem; line-height: 1; margin-top: 1px; }
+  .checklist--x li { color: var(--ink-600); }
+
+  .compare { max-width: 820px; margin-inline: auto; }
+
+  @media (max-width: 700px) {
+    .price-card__cols { grid-template-columns: 1fr; gap: 1.75rem; }
+  }
+</style>

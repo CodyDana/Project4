@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Privacy Policy"
+  description="How this EIN filing service collects, uses, and protects your personal information."
+>
+  <section class="section">
+    <div class="container legal">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="muted small">Last updated: draft &mdash; not yet reviewed by counsel.</p>
+
+      <div class="notice notice--warn">
+        <p>
+          <strong>Template only.</strong> This service handles Social Security numbers, which
+          brings state SSN-protection statutes, breach-notification duties, and possibly the
+          FTC Safeguards Rule into play. Have counsel review this before launch.
+        </p>
+      </div>
+
+      <h2>What we collect</h2>
+      <p>
+        To prepare Form SS-4 we collect the entity&rsquo;s legal name, formation details and
+        business activity; the responsible party&rsquo;s name, title, and Social Security
+        number or ITIN; and your mailing address, email address, and phone number.
+      </p>
+
+      <h2>Why we collect it</h2>
+      <p>
+        Solely to prepare and submit your EIN application, to communicate with you about it,
+        and to meet our own record-keeping obligations. The IRS requires the responsible
+        party&rsquo;s SSN or ITIN on Form SS-4; we cannot file without it.
+      </p>
+
+      <h2>What we do not do</h2>
+      <p>
+        <strong>We do not sell your personal information, and we do not share it with third
+        parties for their own marketing.</strong> We disclose it only to the IRS as part of
+        your application, and to the service providers who help us operate &mdash; payment
+        processing, email delivery, and hosting &mdash; each of whom is bound to use it only
+        for that purpose.
+      </p>
+
+      <h2>How we protect it</h2>
+      <p><em>[Describe the actual controls once the backend exists: encryption in transit and
+      at rest, access limited to staff who need it, retention limits, and how sensitive fields
+      are stored or tokenised.]</em></p>
+
+      <h2>How long we keep it</h2>
+      <p><em>[State a specific retention period. The shortest defensible period is best —
+      holding Social Security numbers longer than necessary increases the harm from any
+      breach.]</em></p>
+
+      <h2>Your rights</h2>
+      <p>
+        Depending on where you live you may have rights to access, correct, or delete your
+        personal information, and to opt out of certain processing. <a href="/contact">Contact
+        us</a> to make a request. <em>[Expand for CCPA/CPRA and other state regimes.]</em>
+      </p>
+
+      <h2>Cookies</h2>
+      <p><em>[Describe cookies and analytics once they are added. Keep the answer honest and
+      the tracking minimal.]</em></p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy: <a href="/contact">contact us</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { max-width: 72ch; }
+  .legal h2 { font-size: 1.2rem; margin-top: 2.25rem; }
+  .legal p { color: var(--ink-600); }
+  .legal em { color: var(--ink-400); }
+  .legal .notice { margin: 1.75rem 0; }
+</style>

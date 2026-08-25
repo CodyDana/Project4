@@ -1,0 +1,33 @@
+---
+/**
+ * Top-of-page affiliation disclaimer.
+ *
+ * Styling mirrors the reference implementation on einapplications.org
+ * (Elementor kit 8 / header template 22):
+ *   container  padding 5px 10px, 1px solid #000 bottom border
+ *   text       Poppins 13px / 400 / 25px line-height, centred
+ *   colour     --e-global-color-primary (#000854)
+ */
+---
+
+<div class="disclaimer-bar">
+  <p>We are not affiliated with any government agency &mdash; we&rsquo;re here to make filing simple.</p>
+</div>
+
+<style>
+  .disclaimer-bar {
+    background: var(--white);
+    border-bottom: 1px solid #000000;
+    padding: 5px 10px;
+  }
+
+  .disclaimer-bar p {
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 25px;
+    color: var(--navy);
+  }
+</style>

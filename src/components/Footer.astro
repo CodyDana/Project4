@@ -1,0 +1,147 @@
+---
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+
+const helpLinks = [
+  { href: '/faq', label: 'Frequently Asked Questions' },
+  { href: '/track', label: 'Track Your Application' },
+  { href: '/contact', label: 'Chat Support' },
+  { href: '/pricing', label: 'Services & Pricing' },
+];
+
+const siteLinks = [
+  { href: '/terms', label: 'Terms & Conditions' },
+  { href: '/privacy', label: 'Privacy Policy' },
+  { href: '/track', label: 'Login' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h2 class="footer__title">EIN Application</h2>
+        <p>
+          A private document preparation service that helps people apply for an Employer
+          Identification Number without wrestling with the paperwork.
+        </p>
+      </div>
+
+      <nav aria-labelledby="foot-help">
+        <h3 id="foot-help">Help links</h3>
+        <ul>
+          {helpLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="foot-site">
+        <h3 id="foot-site">Site links</h3>
+        <ul>
+          {siteLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div>
+        <h3>Contact</h3>
+        <ul class="footer__contact">
+          <li><Icon name="mail" size={16} /> <a href="mailto:support@example.com">support@example.com</a></li>
+          <li><Icon name="clock" size={16} /> Monday To Friday: 8 AM to 6 PM EST</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__disclaimer">
+      <p>
+        We assist business owners with preparing and submitting their EIN (Tax ID) application
+        (Form SS-4) to the IRS on their behalf, with their authorization. While an EIN can be
+        obtained for free directly from the IRS, our service provides assistance for those who
+        prefer help completing and submitting the application. We are not the IRS or any
+        government agency, and we are not affiliated with the U.S. Department of the Treasury,
+        the Internal Revenue Service, or any federal or state government organization.
+      </p>
+      <p>
+        This website is a private document preparation and filing service that assists users in
+        obtaining an Employer Identification Number (EIN) from the IRS by submitting the
+        application on their behalf with their consent. We are not the IRS or any government
+        agency, and we are not affiliated with the U.S. Department of the Treasury, the Internal
+        Revenue Service, or any federal or state government organization. Applying for an EIN is
+        free at IRS.gov; our service is optional and includes guided support, document review,
+        and secure submission. We do not provide legal, financial, or tax advice and are not a
+        law firm or accounting firm.
+      </p>
+    </div>
+  </div>
+
+  <div class="footer__bar">
+    <div class="container">
+      <p>&copy; {year} EIN Applications. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy); color: #c8cee8; font-size: .94rem; }
+  .site-footer > .container { padding-block: clamp(2.5rem, 5vw, 3.5rem) 2rem; }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1.15fr;
+    gap: 2.5rem;
+  }
+
+  .footer__title {
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 25px;
+    color: var(--white);
+    margin-bottom: .75rem;
+  }
+  .footer__brand p { color: #a9b1d4; max-width: 36ch; font-size: .9rem; line-height: 1.7; }
+
+  .site-footer h3 {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: .9rem;
+  }
+
+  .site-footer ul { list-style: none; margin: 0; padding: 0; }
+  .site-footer li + li { margin-top: .55rem; }
+  .site-footer a { color: #c8cee8; text-decoration: none; }
+  .site-footer a:hover { color: var(--gold); text-decoration: underline; }
+
+  .footer__contact li { display: flex; align-items: center; gap: .55rem; }
+  .footer__contact :global(svg) { flex-shrink: 0; color: var(--gold); }
+
+  .footer__disclaimer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+  }
+  .footer__disclaimer p {
+    font-size: .82rem;
+    line-height: 1.75;
+    color: #a4abcc;
+    max-width: 100ch;
+  }
+  .footer__disclaimer p:last-child { margin-bottom: 0; }
+  .footer__disclaimer strong { color: var(--white); }
+  .footer__disclaimer a { color: var(--gold); text-decoration: underline; }
+
+  .footer__bar {
+    background: #000630;
+    padding-block: .9rem;
+    text-align: center;
+  }
+  .footer__bar p { margin: 0; font-size: .85rem; color: #8f97c0; }
+
+  @media (max-width: 900px) {
+    .footer__grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .footer__grid { grid-template-columns: 1fr; }
+  }
+</style>

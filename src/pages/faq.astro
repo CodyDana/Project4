@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import { faqs } from '../data/faqs';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Base
+  title="Frequently asked questions about EIN applications"
+  description="Straight answers about EINs, what our service does, why we need an SSN, refunds, and how long filing takes."
+>
+  <section class="section">
+    <div class="container faq-wrap">
+      <div class="center">
+        <p class="eyebrow">FAQ</p>
+        <h1>Questions people actually ask</h1>
+      </div>
+
+      <div class="faq-list">
+        {faqs.map((f, i) => (
+          <details class="faq" name="faq" open={i === 0}>
+            <summary>
+              <span>{f.q}</span>
+              <span class="faq__chev" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </span>
+            </summary>
+            <div class="faq__body"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <div class="faq-cta center">
+        <h2>Still unsure?</h2>
+        <p class="lede">A person will answer — we do not run you through a chatbot first.</p>
+        <a href="/contact" class="btn btn--primary">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
+
+<style>
+  .faq-wrap { max-width: 800px; }
+  .faq-list { margin-top: 2.5rem; }
+
+  .faq {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    margin-bottom: .7rem;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .faq[open] { border-color: var(--navy-300); box-shadow: var(--shadow-sm); }
+
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.05rem 1.25rem;
+    cursor: pointer;
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 1.02rem;
+    color: var(--navy);
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { background: var(--navy-050); }
+
+  .faq__chev {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: var(--navy-300);
+    transition: transform .2s ease;
+  }
+  .faq[open] .faq__chev { transform: rotate(180deg); }
+
+  .faq__body { padding: 0 1.25rem 1.25rem; }
+  .faq__body p { margin: 0; color: var(--ink-600); font-size: .96rem; line-height: 1.7; }
+
+  .faq-cta {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--gray-200);
+  }
+</style>

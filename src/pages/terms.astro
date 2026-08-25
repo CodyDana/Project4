@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import { PRICE } from '../data/pricing';
+---
+
+<Base
+  title="Terms & Conditions"
+  description="The terms governing use of this EIN preparation and filing service."
+>
+  <section class="section">
+    <div class="container legal">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms &amp; Conditions</h1>
+      <p class="muted small">Last updated: draft &mdash; not yet reviewed by counsel.</p>
+
+      <div class="notice notice--warn">
+        <p>
+          <strong>Template only.</strong> This page is placeholder copy to establish structure
+          and tone. Have a licensed attorney draft or review the final terms before you take
+          a single payment.
+        </p>
+      </div>
+
+      <h2>1. Who we are</h2>
+      <p>
+        This website is operated by <em>[Legal entity name]</em>, a <em>[state]</em>
+        <em>[entity type]</em> (&ldquo;we&rdquo;, &ldquo;us&rdquo;). We are a private
+        document preparation service.
+      </p>
+
+      <h2>2. We are not a government agency</h2>
+      <p>
+        We are not the Internal Revenue Service, the U.S. Department of the Treasury, or any
+        other federal, state, or local government body, and we are not affiliated with or
+        endorsed by any of them. While an EIN can be obtained for free directly from the IRS, our
+        service is optional and is offered as a convenience for those who prefer assistance.
+      </p>
+
+      <h2>3. What the service includes</h2>
+      <p>
+        For the fee of {PRICE.display} we prepare Form SS-4 from the information you supply,
+        review it for common errors, and submit it to the IRS on your behalf as your
+        Third Party Designee. We deliver the resulting EIN and confirmation letter to the
+        email address you provide.
+      </p>
+
+      <h2>4. What the service does not include</h2>
+      <p>
+        We do not form entities with any state, obtain tax-exempt status, make S-corporation
+        elections, or provide legal, financial, or tax advice. Nothing on this site is advice
+        about your particular circumstances.
+      </p>
+
+      <h2>5. Your responsibilities</h2>
+      <p>
+        You are responsible for the accuracy of the information you give us and for confirming
+        that you are authorised to apply on behalf of the entity. We prepare the application
+        from what you provide; we cannot verify it against state or IRS records.
+      </p>
+
+      <h2>6. Third Party Designee authorisation</h2>
+      <p>
+        By submitting an application you authorise us to act as Third Party Designee on Form
+        SS-4 for the sole purpose of receiving the EIN. That authorisation ends once the EIN
+        is issued.
+      </p>
+
+      <h2>7. Fees and refunds</h2>
+      <p>
+        The fee is {PRICE.display} per application, charged once. If we have not yet submitted
+        your application you may cancel for a full refund. If the IRS rejects the application,
+        we will correct and refile at no additional charge; if the rejection cannot be
+        resolved, you receive a full refund.
+      </p>
+
+      <h2>8. Limitation of liability</h2>
+      <p>
+        <em>[To be drafted by counsel. Typically caps liability at the fee paid and disclaims
+        consequential damages, subject to limits that vary by state.]</em>
+      </p>
+
+      <h2>9. Governing law and disputes</h2>
+      <p><em>[To be drafted by counsel.]</em></p>
+
+      <h2>10. Changes to these terms</h2>
+      <p>
+        We may update these terms. The version in effect when you submit an application is the
+        one that governs that application.
+      </p>
+
+      <h2>11. Contact</h2>
+      <p>Questions about these terms: <a href="/contact">contact us</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { max-width: 72ch; }
+  .legal h2 { font-size: 1.2rem; margin-top: 2.25rem; }
+  .legal p { color: var(--ink-600); }
+  .legal em { color: var(--ink-400); }
+  .legal .notice { margin: 1.75rem 0; }
+</style>
